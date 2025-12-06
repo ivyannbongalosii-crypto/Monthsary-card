@@ -1,0 +1,180 @@
+
+<!-- ULTIMATE MONTHSARY WEBSITE WITH ALL EXTRA EFFECTS -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Happy Monthsary!</title>
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+body {
+  margin: 0;
+  padding: 0;
+  font-family: 'Poppins', sans-serif;
+  background: linear-gradient(135deg, #ffd6e8, #ffeef7);
+  overflow-x: hidden;
+  cursor: url('https://cur.cursors-4u.net/others/oth-2/oth174.cur'), auto;
+}
+.page { display: none; padding: 40px; text-align: center; min-height: 100vh; }
+.active { display: block; }
+h1 { font-family: 'Pacifico', cursive; font-size: 3rem; color: #ff4f8b; text-shadow: 2px 2px #ffffffbb; }
+.btn { padding: 12px 25px; background: #ff4f8b; color: #fff; border: none; border-radius: 30px; cursor: pointer; font-size: 1.1rem; transition: 0.3s; box-shadow: 0 4px 10px #ff4f8b66; }
+.btn:hover { background: #ff2a70; transform: scale(1.05); }
+
+.gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 15px; padding: 20px; }
+.gallery img { width: 100%; border-radius: 15px; box-shadow: 0 4px 10px #0002; transition: 0.3s; }
+.gallery img:hover { transform: scale(1.08); }
+
+.floating-heart { position: fixed; color: #ff4f8b; animation: float 4s linear infinite; opacity: 0.7; pointer-events: none; }
+@keyframes float { 0% { transform: translateY(0); opacity: 1; } 100% { transform: translateY(-150px); opacity: 0; } }
+
+#typeMsg { font-size: 1.2rem; white-space: pre-wrap; border-right: 3px solid #ff4f8b; width: fit-content; margin: 0 auto; overflow: hidden; }
+
+.click-heart { position: absolute; font-size: 30px; cursor: pointer; transition: 0.3s; }
+
+/* Love Meter */
+#meterBox { width: 80%; height: 25px; background: #ffe3ef; border-radius: 20px; margin: 20px auto; }
+#meterFill { height: 100%; width: 0%; background: #ff4f8b; border-radius: 20px; transition: 0.5s; }
+
+/* Gift Box */
+.gift { font-size: 5rem; cursor: pointer; transition: 0.4s; }
+.gift:hover { transform: scale(1.15); }
+
+/* Starfall */
+.star { position: fixed; color: #fff; text-shadow: 0 0 10px #fff; animation: starfall 3s linear infinite; pointer-events: none; }
+@keyframes starfall { 0% { transform: translateY(0); opacity:1; } 100% { transform: translateY(200px); opacity:0; } }
+
+/* Secret Message */
+#secretMessage { display:none; background:#fff; padding:20px; border-radius:20px; width:80%; margin:auto; box-shadow:0 4px 10px #0002; }
+</style>
+</head>
+<body>
+
+<audio id="bgm" src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_7e4c2abb6a.mp3?filename=romantic-piano-ambient-110397.mp3" loop></audio>
+
+<!-- PAGE 1 -->
+<div class="page active" id="page1">
+  <h1>Happy Monthsary! 💗</h1>
+  <p>Enter your name to personalize everything ✨</p>
+  <input id="loverName" type="text" placeholder="Your name" style="padding:10px;border-radius:20px;border:none;width:60%;text-align:center;">
+  <br><br>
+  <button class="btn" onclick="startCard()">Start 💌</button>
+</div>
+
+<!-- PAGE 2 - Personalized Typewriter Message -->
+<div class="page" id="page2">
+  <h1>My Message for <span id="nameDisplay"></span> 💖</h1>
+  <p id="typeMsg"></p>
+  <br>
+  <button class="btn" onclick="nextPage(3)">Next ➜</button>
+</div>
+
+<!-- PAGE 3 - Upload Photos + Gallery -->
+<div class="page" id="page3">
+  <h1>Our Cute Memories 📸</h1>
+  <p>You can upload your own photos! 💕</p>
+  <input type="file" accept="image/*" multiple onchange="previewImages(event)">
+  <div class="gallery" id="gallery"></div>
+  <button class="btn" onclick="nextPage(4)">Next ➜</button>
+</div>
+
+<!-- PAGE 4 - Mini Game + Love Meter -->
+<div class="page" id="page4">
+  <h1>Catch My Love! 💞</h1>
+  <p>Click the hearts! Score: <span id="score">0</span></p>
+
+  <div id="meterBox"><div id="meterFill"></div></div>
+
+  <button class="btn" onclick="startGame()">Start Game 🎮</button>
+  <br><br>
+  <button class="btn" onclick="nextPage(5)">Skip ➜</button>
+</div>
+
+<!-- PAGE 5 - Gift Box Surprise -->
+<div class="page" id="page5">
+  <h1>A Little Surprise For You 🎁</h1>
+  <div class="gift" onclick="openGift()">🎁</div>
+  <div id="giftReveal" style="display:none;font-size:2rem;">💖 I Love You! 💖</div>
+  <br>
+  <button class="btn" onclick="nextPage(6)">Next ➜</button>
+</div>
+
+<!-- PAGE 6 - Video Message -->
+<div class="page" id="page6">
+  <h1>A Message For You 🎥</h1>
+  <video controls width="80%">
+    <source src="https://cdn.pixabay.com/vimeo/677296676/flowers.mp4?width=640" type="video/mp4">
+  </video>
+  <br><br>
+  <button class="btn" onclick="nextPage(7)">Next ➜</button>
+</div>
+
+<!-- PAGE 7 - Playlist -->
+<div class="page" id="page7">
+  <h1>Our Playlist 🎶</h1>
+  <audio controls>
+    <source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_7e4c2abb6a.mp3?filename=romantic-piano-ambient-110397.mp3" type="audio/mp3">
+  </audio>
+  <br><br>
+  <button class="btn" onclick="nextPage(8)">Next ➜</button>
+</div>
+
+<!-- PAGE 8 - Secret Message -->
+<div class="page" id="page8">
+  <h1>Enter Password 🔐</h1>
+  <input type="password" id="pass" placeholder="Enter secret code" style="padding:10px;border-radius:20px;border:none;text-align:center;">
+  <br><br>
+  <button class="btn" onclick="unlock()">Unlock 💌</button>
+  <div id="secretMessage">This is my secret message for you… 💗</div>
+  <br><br>
+  <button class="btn" onclick="nextPage(9)">Next ➜</button>
+</div>
+
+<!-- PAGE 9 - Finale + Starfall + Confetti -->
+<div class="page" id="page9">
+  <h1>I Love You Forever 💕</h1>
+  <p>Thank you for being my everything. Here's to forever! 🎀</p>
+  <button class="btn" onclick="celebrateAll()">Celebrate 🌟</button>
+</div>
+
+<script>
+function nextPage(num){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById('page'+num).classList.add('active');
+  createHearts();
+}
+
+function startCard(){
+  const name=document.getElementById('loverName').value.trim();
+  if(!name) return alert("Enter a name 💗");
+  document.getElementById('nameDisplay').innerText=name;
+  document.getElementById('bgm').play();
+  nextPage(2);
+  typeWriter(`Hi ${name}! Thank you for being my joy every day. I love you so much. 💗`);
+}
+
+function typeWriter(text,i=0){ if(i<text.length){ document.getElementById("typeMsg").textContent+=text.charAt(i); setTimeout(()=>typeWriter(text,i+1),40);} }
+
+function createHearts(){ for(let i=0;i<10;i++){ let h=document.createElement('div'); h.className='floating-heart'; h.innerHTML='❤️'; h.style.left=Math.random()*innerWidth+'px'; h.style.top=innerHeight+'px'; h.style.fontSize=(20+Math.random()*20)+'px'; document.body.appendChild(h); setTimeout(()=>h.remove(),4000);} }
+
+function previewImages(e){ const gallery=document.getElementById('gallery'); gallery.innerHTML=''; [...e.target.files].forEach(file=>{ let img=document.createElement('img'); img.src=URL.createObjectURL(file); gallery.appendChild(img); }); }
+
+let score=0;
+function startGame(){ score=0; document.getElementById('score').innerText=score; for(let i=0;i<10;i++)spawnHeart(); }
+function spawnHeart(){ let h=document.createElement('div'); h.className='click-heart'; h.innerHTML='💗'; h.style.left=Math.random()*innerWidth+'px'; h.style.top=Math.random()*innerHeight+'px'; document.body.appendChild(h); h.onclick=()=>{ score++; document.getElementById('score').innerText=score; document.getElementById('meterFill').style.width=Math.min(score*10,100)+'%'; h.remove(); spawnHeart(); }; setTimeout(()=>h.remove(),2500); }
+
+function openGift(){ document.getElementById('giftReveal').style.display='block'; }
+
+function unlock(){ if(document.getElementById('pass').value==="143"){ document.getElementById('secretMessage').style.display='block'; } else alert("Wrong password 💔"); }
+
+function celebrateAll(){ confetti(); starfall(); }
+
+function confetti(){ for(let i=0;i<100;i++){ let h=document.createElement('div'); h.className='floating-heart'; h.innerHTML=['💖','💗','💕','💞'][Math.floor(Math.random()*4)]; h.style.left=Math.random()*innerWidth+'px'; h.style.top=innerHeight+'px'; h.style.fontSize=(20+Math.random()*25)+'px'; document.body.appendChild(h); setTimeout(()=>h.remove(),4000);} }
+
+function starfall(){ for(let i=0;i<50;i++){ let s=document.createElement('div'); s.className='star'; s.innerHTML='✦'; s.style.left=Math.random()*innerWidth+'px'; s.style.top='-20px'; s.style.fontSize=(10+Math.random()*20)+'px'; document.body.appendChild(s); setTimeout(()=>s.remove(),3000);} }
+</script>
+
+</body>
+</html>
